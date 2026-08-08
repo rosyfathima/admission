@@ -8,15 +8,13 @@ const PORT = 3000;
 
 // MySQL Connection
 const db = mysql.createConnection({
-
-    host: "localhost",
-    user: "root",
-    password: "1234@Mysql",
-    database: "admission"
-
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME || "admission",
+    ssl: { rejectUnauthorized: true }
 });
-
-
 db.connect((err)=>{
 
     if(err){
